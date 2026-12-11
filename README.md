@@ -41,14 +41,16 @@ references/
 ├── 08-tools-resources.md       # Papers, tool ecosystem, case studies
 ├── 09-i18n-seo.md              # Multilingual SEO (hreflang, inLanguage, llms.txt i18n)
 ├── 11-cn-geo-playbook.md       # China GEO: 1.37% official-site stat, ecosystem split, CN sources
-└── 12-engine-citation-audit.md # Why does AI not cite us? retrieval vs selection, 5-step audit```
+├── 12-engine-citation-audit.md # Why does AI not cite us? retrieval vs selection, 5-step audit
+└── 13-nextjs-metadata-audit.md # Next.js metadata: manual <head>, canonical inheritance, streaming, bot-UA checks```
 
 ## Quick Start
 
 1. **48-hour ranking sprint** → open `references/02-rapid-method.md`, run `Dig → Design → Clean → Drive`.
 2. **Why won't AI cite me?** → check `03` (extractability + information gain), then `04` (AI crawler access).
 3. **Multilingual site (/en /zh-CN /ja)?** → `09-i18n-seo.md` + the `i18n_audit.py` script.
-4. **Need ready prompts?** → `07-prompt-library.md`.
+4. **Next.js site missing meta description / canonical / OG?** → `13-nextjs-metadata-audit.md` + `metadata_audit.py`.
+5. **Need ready prompts?** → `07-prompt-library.md`.
 
 ## Automation Scripts (stdlib-only, zero dependencies)
 
@@ -63,6 +65,10 @@ py scripts/i18n_audit.py <dir> --base-url https://example.com [--sitemap sitemap
 # Generate a spec-compliant /llms.txt (per-locale grouping)
 py scripts/llms_txt.py --name "MyBrand" --site-url https://example.com --summary "..." \
     --pages "https://example.com/en/guide | The guide" ...
+
+# Head-metadata audit (Next.js / any site) — title, description, canonical, OG,
+# Twitter card, streamed-body tags, canonical-to-home, duplicate titles
+py scripts/metadata_audit.py https://example.com/sitemap.xml
 ```
 
 All three scripts are pure Python 3 standard library — no pip install needed. Use `--json` for machine-readable reports.

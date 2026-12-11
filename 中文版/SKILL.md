@@ -2,7 +2,7 @@
 name: geo-seo
 description: 全面的 GEO（生成式引擎优化）+ SEO 体系。Use when 优化内容让 AI 搜索引擎引用/推荐、提升搜索排名、做 AI 可见性、信息增益、结构化内容、llms.txt、AI 爬虫配置、GEO 审计或监测、多语言/国际 SEO、hreflang、canonical、inLanguage、og:locale。触发词：GEO、生成式引擎优化、Generative Engine Optimization、AEO、答案引擎优化、AI 搜索优化、AI SEO、让 AI 引用、AI Overviews 优化、ChatGPT/Perplexity/Gemini/Claude 引用、内容排名、信息增益、topical authority、llms.txt、多语言 SEO、hreflang。
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   category: marketing/seo
   language: zh-CN
 ---
@@ -66,6 +66,7 @@ metadata:
 | `references/09-i18n-seo.md` | 多语言/国际 SEO：hreflang、locale canonical、sitemap、inLanguage、og:locale、本地化 metadata、多语言 llms.txt | 运营多语言站点（如 /en /zh-CN /ja） |
 | `references/11-cn-geo-playbook.md` | 国内 GEO 实战：官网仅占引用 1.37%、平台生态割据、Web≠App 采样、外部信源优先级、国内证据等级 | 做国内 AI 搜索 GEO（百度/豆包/千问/元宝/Kimi/DeepSeek） |
 | `references/12-engine-citation-audit.md` | 引擎引用审计：双门槛模型（检索 vs 选择）、五步审计、诊断树「AI 为什么没引用我」、内容生态建设、豆包专项 | 诊断「AI 引用了竞品却没引用我们」；「为什么 AI 回答里没有我们」 |
+| `references/13-nextjs-metadata-audit.md` | Next.js Metadata 审计：手写 `<head>` 压制 Metadata API、根 canonical 继承、client 页面缺 metadata、流式 metadata（`htmlLimitedBots` / `force-dynamic`）、bot UA 验证、代码修复、protocolbanks.com 案例 | Next.js 页面浏览器正常但缺 description/canonical/OG；社交卡片或 AI 爬虫看到错误标签 |
 
 ## 自动化工具（Scripts）
 
@@ -76,6 +77,7 @@ metadata:
 | `scripts/geo_audit.py` | GEO 就绪度审计 — FAST 框架、可提取性、引用信号、基础 SEO | `py scripts/geo_audit.py <文件\|目录\|URL> [--json] [--min-cjk]` |
 | `scripts/i18n_audit.py` | 多语言 SEO 审计 — hreflang（覆盖/x-default/BCP-47/双向）、canonical、sitemap 变体、inLanguage、og:locale、llms.txt | `py scripts/i18n_audit.py <目录> --base-url https://... [--sitemap 路径] [--llms-txt 路径]` |
 | `scripts/llms_txt.py` | 生成符合 llmstxt.org 规范的 `/llms.txt`（按 locale 分组） | `py scripts/llms_txt.py --name "X" --site-url https://... --summary "..." --pages "URL \| 描述" ...` |
+| `scripts/metadata_audit.py` | Head metadata 审计（URL 或 sitemap）：title/description/canonical/OG/Twitter 是否在 `<head>`、流式 body 标签、canonical 指向首页、title/description 重复；浏览器 + Googlebot + GPTBot + Twitterbot UA | `py scripts/metadata_audit.py https://example.com/sitemap.xml [--json] [--max-pages 50]` |
 
 全部脚本离线可用（本地 HTML/XML 文件），传 URL 才走网络；`--json` 输出机器可读报告。
 
@@ -89,6 +91,7 @@ metadata:
 - **"多语言站点（hreflang / locale URL / inLanguage）"** → `09-i18n-seo.md` + `i18n_audit.py`。
 - **"国内市场 / 中文 AI 搜索（百度/豆包/千问/元宝/Kimi/DeepSeek）"** → `11-cn-geo-playbook.md`。
 - **"AI 引用了竞品却没引用我们 / 为什么 AI 回答里没有我们"** → `12-engine-citation-audit.md`。
+- **"Next.js 页面没有 meta description / canonical / OG，或社交卡片不对"** → `13-nextjs-metadata-audit.md`；先跑 `py scripts/metadata_audit.py <sitemap>` 找出所有页面和 UA。
 
 ## 铁律（Anti-Patterns）
 
