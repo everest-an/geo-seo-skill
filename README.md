@@ -42,7 +42,8 @@ references/
 ├── 09-i18n-seo.md              # Multilingual SEO (hreflang, inLanguage, llms.txt i18n)
 ├── 11-cn-geo-playbook.md       # China GEO: 1.37% official-site stat, ecosystem split, CN sources
 ├── 12-engine-citation-audit.md # Why does AI not cite us? retrieval vs selection, 5-step audit
-└── 13-nextjs-metadata-audit.md # Next.js metadata: manual <head>, canonical inheritance, streaming, bot-UA checks```
+└── 13-nextjs-metadata-audit.md # Next.js metadata: manual <head>, canonical inheritance, streaming, bot-UA checks
+```
 
 ## Quick Start
 
